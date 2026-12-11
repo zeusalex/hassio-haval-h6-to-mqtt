@@ -1,4 +1,24 @@
 # Changelog
+## [1.0.11.1] - 2026-12-11 (fork zeusalex)
+### Modificado
+- Merge da 1.0.11 do upstream (User-Agent `Dart/3.3`, assinatura 1.4.3, controle de OTP/sessão) mantendo A/C configurável e purificador.
+
+## [1.0.11] - 2026-11-28
+### Consertado
+- Atualização do cabeçalho `User-Agent` de `okhttp/4.9.3` para `Dart/3.3 (dart:io)` em `APP_HEADERS`, corrigindo o bloqueio `HTTP 418` (CloudWAF) em `POST /app-api/api/v2.0/userAuth/loginWithPassword`.
+- Rotação do perfil de assinatura para My GWM Brasil `1.4.3` (`appKey`/`appSecret` em `signing.js` e `cver: "1.4.3"` em `carConnector.js`), corrigindo o erro `607007` (#38).
+- Preservação de `refreshToken` com pausa efetiva de 5 minutos (`_authBlockedUntil`) quando `refreshSession()` recebe códigos de recusa de assinatura (`607007`, `607012`, `607099`) ou `HTTP 418`, evitando perda de sessão e fallback imediato para login com senha.
+- Sanitização de respostas HTML/CloudWAF nos logs de erro HTTP (`formatHttpError`), exibindo apenas o resumo e o `Event ID`.
+
+## [1.0.10] - 2026-11-24
+### Consertado
+- Eliminação do reenvio automático de OTP (`getVerifyCode`) a cada 5 minutos e do polling contínuo de `loginWithPassword` enquanto a verificação de dispositivo (`308103`) está pendente, evitando bloqueio temporário por rate limit na GWM.
+- Validação do retorno de `getVerifyCode` (registrando `code` e `description` em `WARNING`) com pausa de 30 minutos em caso de rejeição pelo gateway.
+- Priorização do arquivo `/config/haval_h6_verify_code.txt` sobre um código antigo mantido em `gwm_verify_code`, além do descarte de códigos rejeitados ou já consumidos em `checkVerifyCode` para impedir loops de tentativa.
+- Vinculação da sessão persistida à conta configurada (`sessionAccount`), limpando tokens, estado de OTP e regenerando `deviceid` automaticamente ao trocar `gwm_username` (ex.: migração para conta compartilhada).
+- Limpeza do cache de `headers` em memória ao invalidar a sessão (`clearStoredSession`) e aplicação de cooldown de 5 minutos após `607501` ou falha de login, além da remoção de `refreshToken` recusado definitivamente pela API.
+- Proteção do retry de `runStartup()` em `updateState()` com `try/catch` e validação única do broker MQTT na inicialização.
+
 ## [1.0.9.1] - 2026-11-23 (fork zeusalex)
 ### Modificado
 - Merge da 1.0.9 do upstream (assinatura do gateway, login v2.0/OTP, persistência de token) mantendo A/C configurável e purificador.
