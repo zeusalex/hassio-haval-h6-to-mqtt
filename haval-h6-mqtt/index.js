@@ -185,7 +185,8 @@ const runStartup = async () => {
         }
 
         printLog(LogType.STARTUP, "    Retrieving car status");
-        const data = await GetCarLastStatus(_vin);
+        // fork: the first read after login/car list often times out; one immediate second try
+        const data = (await GetCarLastStatus(_vin)) || (await GetCarLastStatus(_vin));
 
         if (data && data.items) {
           printLog(LogType.STARTUP, "    Registering entities");

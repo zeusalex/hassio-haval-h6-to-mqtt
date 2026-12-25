@@ -1,4 +1,8 @@
 # Changelog
+## [1.0.11.3] - 2026-12-25 (fork zeusalex)
+### Consertado
+- Segunda tentativa imediata da primeira leitura de status na inicialização.
+
 ## [1.0.11.2] - 2026-12-25 (fork zeusalex)
 ### Consertado
 - Quando a primeira leitura de status falha na inicialização (timeout de 20 s), a inicialização é repetida no ciclo seguinte em vez de terminar sem assinar os tópicos de comando (botões como A/C ficavam sem efeito até reiniciar).
