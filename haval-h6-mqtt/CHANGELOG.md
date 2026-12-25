@@ -1,4 +1,8 @@
 # Changelog
+## [1.0.11.2] - 2026-12-25 (fork zeusalex)
+### Consertado
+- Quando a primeira leitura de status falha na inicialização (timeout de 20 s), a inicialização é repetida no ciclo seguinte em vez de terminar sem assinar os tópicos de comando (botões como A/C ficavam sem efeito até reiniciar).
+
 ## [1.0.11.1] - 2026-12-11 (fork zeusalex)
 ### Modificado
 - Merge da 1.0.11 do upstream (User-Agent `Dart/3.3`, assinatura 1.4.3, controle de OTP/sessão) mantendo A/C configurável e purificador.

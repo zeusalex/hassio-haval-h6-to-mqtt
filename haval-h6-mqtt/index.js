@@ -315,7 +315,9 @@ const runStartup = async () => {
           ActionableAndLink.execute();
         }
         else {
-          printLog(LogType.ERROR, "   ¡¡¡No data found. Check your configuration!!!");
+          printLog(LogType.ERROR, "   ¡¡¡No data found. Will retry startup on next cycle.");
+          // fork: first status read often times out; retry so the command topics still get subscribed
+          return false;
         }
       }
     }
